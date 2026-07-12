@@ -1,3 +1,8 @@
+---
+name: find-bugs
+description: "Searches for common bug patterns and issues in source code"
+---
+
 # Find Bugs Command
 
 Searches for common bug patterns and issues in source code.

@@ -1,4 +1,4 @@
-# 🚀 Claude Powers
+# Claude Powers
 
 <div align="center">
   <a href="https://www.npmjs.com/package/@claude-powers/slash-commands">
@@ -10,250 +10,146 @@
 </div>
 
 <div align="center">
-  <h3>Essential slash commands for Claude Code</h3>
-  <p>Development tools and code analysis</p>
+  <h3>Un set de skills listas para usar en Claude Code</h3>
+  <p>Analisis de codigo, generacion de tests, revision, seguridad y flujo de git</p>
 </div>
 
 ---
 
-## ✨ Key Features
+## Que es esto
 
-🔍 **Intelligent Bug Detection** - Automatically finds problematic patterns  
-⚡ **Fast Analysis** - Scans complete projects in seconds  
-🛠️ **Fix Suggestions** - Get automatic solutions for detected issues  
-📊 **Detailed Reports** - Clear outputs with metrics and statistics  
-⚙️ **Flexible Configuration** - Customize rules according to your project  
-🌐 **Multi-language** - Support for JS, TS, React, Node.js and more  
+Claude Powers es un paquete npm (`@claude-powers/slash-commands`) que instala un conjunto de skills en tu proyecto para usarlas dentro de Claude Code.
 
-## 🚀 Installation
+Importante para entender el alcance: las skills son archivos Markdown (`SKILL.md`) con instrucciones para el agente, mas archivos de configuracion JSON. No son analizadores ni herramientas ejecutables por su cuenta. Cuando invocas una skill (por ejemplo `/find-bugs`), el agente de Claude Code lee esas instrucciones y esa config, y realiza el trabajo. Los ejemplos de salida y las metricas que aparecen mas abajo son ilustrativos del tipo de reporte que produce el agente, no cifras garantizadas ni medidas.
 
-### 📦 **NPM**
+## Instalacion
+
+Requiere Node.js >= 14. No tiene dependencias.
+
+Instalar el paquete y luego copiar las skills al `.claude/` de tu proyecto:
+
 ```bash
-# Global installation
-npm install -g @claude-powers/slash-commands
-
-# Or in your project
+# En tu proyecto
 npm install @claude-powers/slash-commands
-npx claude-powers install-commands
+npx claude-powers install
 ```
 
-### ✅ **Verify Installation**
+Tambien funciona sin instalar el paquete de forma permanente:
+
 ```bash
-claude-powers --version
-claude-powers --help
+npx @claude-powers/slash-commands install
 ```
 
-## 🎯 Immediate Usage
+O de forma global:
 
-Once installed, you can use the commands directly in Claude Code:
+```bash
+npm install -g @claude-powers/slash-commands
+# desde la raiz del proyecto donde quieres las skills
+claude-powers install
+```
 
-### Find Bugs
+El instalador copia cada skill a `.claude/skills/<nombre>/SKILL.md` y sus configs a `.claude/`. No sobrescribe archivos de config que ya existan, asi que puedes personalizarlos sin perderlos al reinstalar.
+
+Si trabajas desde un clon del repositorio, puedes ejecutar el instalador directamente:
+
+```bash
+node scripts/install.js            # instala en el cwd
+node scripts/install.js --dry-run  # muestra que haria sin escribir nada
+node scripts/install.js --help     # ayuda
+```
+
+### Verificar
+
+```bash
+claude-powers version   # imprime la version del paquete
+claude-powers help      # lista comandos y skills
+```
+
+Los alias `--version` / `-v` y `--help` / `-h` tambien funcionan.
+
+## Skills disponibles
+
+Una vez instaladas, las invocas como slash commands dentro de Claude Code.
+
+### Super Powers
+
+| Skill | Descripcion |
+|-------|-------------|
+| `/generate-tests` | Genera tests automaticos buscando maximizar cobertura |
+| `/fix-bugs` | Detecta y corrige bugs |
+| `/performance-turbo` | Optimizacion de rendimiento |
+| `/security-fortress` | Escaneo de seguridad y proteccion frente a vulnerabilidades |
+| `/explain-code` | Explica el codigo paso a paso, como un profesor |
+
+### Skills base
+
+| Skill | Descripcion |
+|-------|-------------|
+| `/find-bugs` | Busca patrones comunes de bugs en el codigo fuente |
+| `/find-unused-code` | Detecta codigo, variables, funciones e imports sin uso |
+| `/auto-commit` | Genera commits con descripciones basadas en los cambios detectados |
+| `/create-pr` | Crea pull requests con descripciones y analisis de cambios |
+| `/code-review` | Revision de codigo con analisis de calidad, seguridad y arquitectura |
+
+Cada skill tiene un archivo de configuracion propio en `.claude/<skill>-config.json` (por ejemplo `find-bugs-config.json`, `code-review-config.json`) que define reglas, severidad y exclusiones.
+
+## Uso
+
+Invoca las skills directamente en Claude Code. Aceptan la ruta a analizar y flags opcionales:
+
 ```
 /find-bugs
-```
-```
 /find-bugs src/components --types=react --severity=high
-```
 
-### Find Unused Code
-```
 /find-unused-code
-```
-```
 /find-unused-code src/ --types=variables,functions --severity=medium
-```
 
-### Automate Git Workflow
-```
+/code-review
+/code-review src/ --aspects=security,quality --severity=strict
+
 /auto-commit
-```
-```
 /create-pr --type=feature --reviewers=@team
 ```
 
-### Automatic Code Review
+Ejemplos de las Super Powers:
+
 ```
-/code-review
-```
-```
-/code-review src/ --aspects=security,quality --severity=strict
-```
-
-### Specific Analysis
-```
-/find-bugs backend/ --types=node,js --output=json
-/find-unused-code --types=deps --bundle-impact=true
-/auto-commit --type=hotfix --validate=all
-```
-
-## 📋 Available Commands
-
-### 🔥 **Super Powers** (Most Impactful)
-
-| Command | Description | Impact | Status |
-|---------|-------------|---------|--------|
-| `/generate-tests` | Automatic test generation with 90%+ coverage | ⭐⭐⭐⭐⭐ | ✅ Available |
-| `/fix-bugs` | Auto-detection and bug fixing (90% reduction) | ⭐⭐⭐⭐⭐ | ✅ Available |
-| `/performance-turbo` | Automatic optimization (60%+ improvement) | ⭐⭐⭐⭐⭐ | ✅ Available |
-| `/security-fortress` | Automatic protection (95%+ vulnerabilities) | ⭐⭐⭐⭐⭐ | ✅ Available |
-| `/explain-code` | Personal code teacher (80% onboarding) | ⭐⭐⭐⭐⭐ | ✅ Available |
-
-### 🛠️ **Base Commands** 
-
-| Command | Description | Status |
-|---------|-------------|--------|
-| `/find-bugs` | Detects bugs and problematic patterns | ✅ Available |
-| `/find-unused-code` | Finds unused code, variables and files | ✅ Available |
-| `/auto-commit` | Generates automatic commits with AI | ✅ Available |
-| `/create-pr` | Creates intelligent pull requests | ✅ Available |
-| `/code-review` | Complete automatic code review | ✅ Available |
-
-## 🔍 Usage Examples
-
-### 🔥 **Super Powers Examples**
-
-#### Generate Tests - Save 70% testing time
-```bash
 /generate-tests src/components/UserProfile.tsx --coverage=95%
-```
-**Result:** 24 unit tests + 6 integration tests + 8 edge cases in 2 minutes
-
-#### Fix Bugs - Reduce production bugs 90%
-```bash
 /fix-bugs --types=memory-leaks,null-pointers --confidence=high
-```
-**Result:** 12 memory leaks + 8 null pointers fixed automatically
-
-#### Performance Turbo - 60%+ automatic improvement
-```bash
 /performance-turbo --target=web --budget=strict
-```
-**Result:** Bundle 847KB→287KB, LCP 3.2s→1.4s, Lighthouse 45→94
-
-#### Security Fortress - Impenetrable fortress
-```bash
 /security-fortress --compliance=gdpr,owasp --harden=paranoid
-```
-**Result:** 23 vulnerabilities eliminated, OWASP Top 10 compliant
-
-#### Explain Code - Personal teacher
-```bash
 /explain-code src/algorithm.js --level=beginner --diagram=flowchart
 ```
-**Result:** Step-by-step explanation + diagrams + interactive examples
 
----
+Como las skills son instrucciones para el agente, los flags orientan el enfoque del analisis; no hay un binario que los parsee de forma estricta.
 
-### 🛠️ **Base Commands Examples**
+### Ejemplo de reporte
 
-### Find Bugs
-```bash
-# Ejecutar en tu proyecto
-/find-bugs src/
+Salida ilustrativa de `/find-bugs`:
+
 ```
-
-**Expected output:**
-```
-🐛 CLAUDE POWERS - FIND BUGS REPORT
+CLAUDE POWERS - FIND BUGS REPORT
 ===================================
 
-📊 SUMMARY:
-┌─────────────┬───────┐
-│ Severity    │ Count │
-├─────────────┼───────┤
-│ High        │   2   │
-│ Medium      │   5   │ 
-│ Low         │   8   │
-│ Total       │  15   │
-└─────────────┴───────┘
+RESUMEN:
+  High     2
+  Medium   5
+  Low      8
+  Total   15
 
-🔍 DETAILS:
-📁 src/components/UserForm.tsx
-  ❌ [HIGH] Line 23 - Comparison with == null
-  ⚠️ [MEDIUM] Line 45 - useEffect without dependencies
+DETALLE:
+src/components/UserForm.tsx
+  [HIGH]   Linea 23 - Comparacion con == null
+  [MEDIUM] Linea 45 - useEffect sin dependencias
 
-🛠️ SUGGESTIONS:
-• 12 automatic fixes available
-• 2 critical issues require manual review
+SUGERENCIAS:
+  12 correcciones automaticas disponibles
+  2 problemas criticos requieren revision manual
 ```
 
-### Find Unused Code
-```bash
-# Detect unused code
-/find-unused-code
-```
+## Configuracion
 
-**Expected output:**
-```
-🧹 CLAUDE POWERS - UNUSED CODE REPORT
-=====================================
-
-📊 SUMMARY:
-┌─────────────────┬───────┬─────────┐
-│ Category        │ Count │ Size    │
-├─────────────────┼───────┼─────────┤
-│ Variables       │  12   │ 35 LOC  │
-│ Functions       │   5   │ 85 LOC  │
-│ Imports         │  18   │ 18 LOC  │
-│ Files           │   3   │ 210 LOC │
-│ Total           │  38   │ 348 LOC │
-└─────────────────┴───────┴─────────┘
-
-💾 IMPACT: Bundle reducible by ~32KB
-```
-
-### Auto Commit & PR
-```bash
-# Generate intelligent commit
-/auto-commit --interactive
-```
-
-**Expected output:**
-```
-🤖 CLAUDE POWERS - AUTO COMMIT ANALYSIS
-=======================================
-
-📊 DETECTED CHANGES:
-• Detected type: feat
-• Suggested scope: auth
-• 8 files changed, +292 -109
-
-💬 GENERATED MESSAGE:
-feat(auth): implement OAuth2 authentication system
-
-- Add LoginForm component with validation
-- Implement AuthProvider for state management
-- Add comprehensive test suite
-
-✅ READY TO COMMIT
-```
-
-### Automatic Code Review
-```bash
-# Review code quality
-/code-review --format=summary
-```
-
-**Expected output:**
-```
-👨‍💻 CLAUDE POWERS - CODE REVIEW REPORT
-=======================================
-
-📊 OVERALL SCORE: 8.2/10 (GOOD)
-🎯 EVALUATED ASPECTS:
-• Quality: 8.5/10 (Excellent)
-• Architecture: 7.8/10 (Good)  
-• Performance: 9.1/10 (Excellent)
-• Security: 7.2/10 (Good)
-• Testing: 7.9/10 (Good)
-
-🚦 STATUS: ✅ APPROVED WITH SUGGESTIONS
-```
-
-## ⚙️ Configuration
-
-### Basic Configuration
-Create `.claude/find-bugs-config.json` in your project:
+Puedes ajustar el comportamiento de cada skill editando su config en `.claude/`. Ejemplo para `find-bugs`:
 
 ```json
 {
@@ -272,7 +168,8 @@ Create `.claude/find-bugs-config.json` in your project:
 }
 ```
 
-### Advanced Configuration
+Configuracion avanzada con checks especificos y patrones propios:
+
 ```json
 {
   "rules": {
@@ -288,102 +185,59 @@ Create `.claude/find-bugs-config.json` in your project:
   "customPatterns": [
     {
       "pattern": "console\\.log\\(",
-      "message": "Console.log detected",
+      "message": "Console.log detectado",
       "severity": "low"
     }
   ]
 }
 ```
 
-## 🛠️ For Developers
+Cada una de las 10 skills trae su propio archivo de config con opciones equivalentes.
 
-### Project Structure
+## Para desarrolladores
+
+### Estructura del proyecto
+
 ```
 claude-powers/
-├── .claude/
-│   ├── commands/           # Command definitions
-│   └── find-bugs-config.json
-├── scripts/                # Installation scripts
-├── package.json
-└── README.md
+|- .claude/
+|  |- skills/
+|  |  |- find-bugs/SKILL.md
+|  |  |- find-unused-code/SKILL.md
+|  |  |- ... (una carpeta por skill)
+|  |- find-bugs-config.json
+|  |- code-review-config.json
+|  |- ... (un config por skill)
+|- scripts/
+|  |- install.js        # copia skills y configs al .claude/ del cwd
+|- index.js             # CLI (install / version / help)
+|- package.json
+|- README.md
 ```
 
-### Contributing
-1. **Fork** the repository
-2. **Create** a feature branch: `git checkout -b feature/new-command`
-3. **Commit** your changes: `git commit -am 'Add new command'`
-4. **Push** to the branch: `git push origin feature/new-command`
-5. **Create** a Pull Request
+### Scripts de npm
 
-### Adding New Commands
+- `npm run install-commands` - alias de `node scripts/install.js`. Funciona.
+- `postinstall` - corre el instalador tras `npm install`. Funciona.
 
-1. Create the command file in `.claude/commands/command-name.md`
-2. Define the configuration in `.claude/command-name-config.json`
-3. Update the installation script
-4. Add tests if applicable
+Ten en cuenta que algunos scripts declarados en `package.json` estan rotos o son placeholders en el estado actual del repo:
 
-## 🌟 Use Cases
+- `npm test` es un placeholder que sale con error a proposito. No hay tests reales.
+- `npm run build`, `prepublishOnly` y los scripts `release*` invocan `scripts/build.js`, que no existe. Por lo tanto `npm run build` y `npm publish` fallan tal cual esta el repo.
 
-### Daily Development
-```bash
-# Complete automated workflow
-/find-bugs --severity=high
-/find-unused-code --types=variables,imports --severity=medium
-/code-review --aspects=quality,security --format=summary
-/auto-commit --validate=lint,test
-/create-pr --type=feature --draft=true
+### Agregar una skill nueva
 
-# Specific component review
-/find-bugs src/components/Dashboard.tsx --types=react
-/find-unused-code components/ --types=react --min-size=5
-```
+1. Crea `.claude/skills/<nombre>/SKILL.md` con frontmatter `name` y `description`.
+2. Crea su config en `.claude/<nombre>-config.json`.
+3. Agrega el nombre del config a la lista `configFiles` en `scripts/install.js`.
 
-### CI/CD Pipeline
-```yaml
-# .github/workflows/quality.yml
-- name: Analyze Code
-  run: npx claude-powers find-bugs --output=json --severity=high
-```
+### Contribuir
 
-### Pre-commit Hook
-```bash
-#!/bin/sh
-npx claude-powers find-bugs --severity=high
-```
+1. Haz un fork del repositorio.
+2. Crea una rama: `git checkout -b feature/nueva-skill`.
+3. Commitea tus cambios.
+4. Abre un Pull Request.
 
-## 📊 Roadmap
+## Licencia
 
-### v1.1.0 - Q1 2024
-- [ ] `/fix-bugs` command with auto-correction
-- [ ] ESLint integration
-- [ ] Vue.js support
-
-### v1.2.0 - Q2 2024
-- [ ] `/analyze-performance` command
-- [ ] Historical metrics
-- [ ] Web dashboard
-
-### v2.0.0 - Q3 2024
-- [ ] Advanced AI for detection
-- [ ] Customizable commands
-- [ ] Command marketplace
-
-## 📦 Distribution
-
-Claude Powers is available on npm for easy and fast installation.
-
-## 📝 License
-
-MIT License - see [LICENSE](./LICENSE) for complete details.
-
-## 🎯 Brand & Colors
-
-- **Primary Color**: `#009a7f` (Occupational Therapists Chile)
-- **Typography**: Inter, SF Pro, system-ui
-- **Icons**: Phosphor Icons
-
----
-
-<div align="center">
-  <p>Made with ❤️ for developers</p>
-</div> 
+MIT. Ver [LICENSE](./LICENSE) para el detalle completo.

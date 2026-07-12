@@ -1,3 +1,8 @@
+---
+name: fix-bugs
+description: "Automatic bug detection and fixing using advanced AI"
+---
+
 # Fix Bugs Command
 
 Auto-detects, analyzes, and fixes bugs automatically using advanced AI, reducing production bugs by up to 90%.

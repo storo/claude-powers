@@ -1,3 +1,8 @@
+---
+name: auto-commit
+description: "Generates automatic commits with intelligent descriptions based on detected changes"
+---
+
 # Auto Commit Command
 
 Generates automatic commits with intelligent descriptions based on detected changes in the project.

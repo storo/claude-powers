@@ -1,3 +1,8 @@
+---
+name: security-fortress
+description: "Security scanning and automatic vulnerability protection"
+---
+
 # Security Fortress Command
 
 Automatic and proactive threat protection using advanced AI to create an impenetrable security fortress.

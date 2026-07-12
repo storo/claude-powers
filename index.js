@@ -37,10 +37,10 @@ function main() {
 
 function showHelp() {
   console.log(`
-🚀 Claude Powers - Slash Commands v1.0.0
+🚀 Claude Powers - Skills v1.0.0
 
 AVAILABLE COMMANDS:
-  install           Install slash commands in current project
+  install           Install skills in current project
   version           Show package version
   help              Show this help
 
@@ -48,16 +48,16 @@ EXAMPLES:
   npx @claude-powers/slash-commands install
   npx claude-powers install-commands
 
-AVAILABLE SLASH COMMANDS:
+AVAILABLE SKILLS:
 
-🔥 Main Commands:
+🔥 Super Powers:
   /generate-tests    Automatic tests with 90%+ coverage
   /fix-bugs         Auto bug fixing (90% reduction)
   /performance-turbo Automatic optimization (60%+ improvement)
   /security-fortress Impenetrable security fortress
   /explain-code     Personal code teacher
 
-🛠️ Base Commands:
+🛠️ Base Skills:
   /find-bugs        Find bugs in code
   /find-unused-code Find unused code
   /auto-commit      Automatic commits with AI

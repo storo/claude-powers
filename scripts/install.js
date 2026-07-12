@@ -2,52 +2,60 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
 
-console.log('🚀 Claude Powers - Installing slash commands...\n');
+console.log('🚀 Claude Powers - Installing skills...\n');
 
 /**
- * Installs slash commands in the project directory
+ * Installs skills in the project directory
  */
-function installCommands() {
+function installSkills() {
   const projectRoot = process.cwd();
   const claudeDir = path.join(projectRoot, '.claude');
-  const commandsDir = path.join(claudeDir, 'commands');
-  
+  const skillsDir = path.join(claudeDir, 'skills');
+
   // Create directories if they don't exist
   if (!fs.existsSync(claudeDir)) {
     fs.mkdirSync(claudeDir, { recursive: true });
     console.log('✅ Created .claude/ directory');
   }
-  
-  if (!fs.existsSync(commandsDir)) {
-    fs.mkdirSync(commandsDir, { recursive: true });
-    console.log('✅ Created .claude/commands/ directory');
+
+  if (!fs.existsSync(skillsDir)) {
+    fs.mkdirSync(skillsDir, { recursive: true });
+    console.log('✅ Created .claude/skills/ directory');
   }
-  
-  // Copiar archivos de comandos
-  const packageDir = __dirname.includes('node_modules') 
+
+  const packageDir = __dirname.includes('node_modules')
     ? path.join(__dirname, '..')
     : path.join(__dirname, '..');
-    
-  const sourceCommandsDir = path.join(packageDir, '.claude', 'commands');
+
+  const sourceSkillsDir = path.join(packageDir, '.claude', 'skills');
   const sourceConfigDir = path.join(packageDir, '.claude');
-  
+
   try {
-    // Copy commands
-    if (fs.existsSync(sourceCommandsDir)) {
-      const commandFiles = fs.readdirSync(sourceCommandsDir);
-      commandFiles.forEach(file => {
-        const source = path.join(sourceCommandsDir, file);
-        const dest = path.join(commandsDir, file);
-        fs.copyFileSync(source, dest);
-        console.log(`✅ Installed command: ${file}`);
+    // Copy skills
+    if (fs.existsSync(sourceSkillsDir)) {
+      const skillDirs = fs.readdirSync(sourceSkillsDir);
+      skillDirs.forEach(skillName => {
+        const sourceSkillDir = path.join(sourceSkillsDir, skillName);
+        if (!fs.statSync(sourceSkillDir).isDirectory()) return;
+
+        const sourceFile = path.join(sourceSkillDir, 'SKILL.md');
+        if (!fs.existsSync(sourceFile)) return;
+
+        const destSkillDir = path.join(skillsDir, skillName);
+        if (!fs.existsSync(destSkillDir)) {
+          fs.mkdirSync(destSkillDir, { recursive: true });
+        }
+
+        const destFile = path.join(destSkillDir, 'SKILL.md');
+        fs.copyFileSync(sourceFile, destFile);
+        console.log(`✅ Installed skill: ${skillName}`);
       });
     }
-    
-    // Copiar configuraciones si no existen
+
+    // Copy configurations if they don't exist
     const configFiles = [
-      'find-bugs-config.json', 
+      'find-bugs-config.json',
       'find-unused-code-config.json',
       'auto-commit-config.json',
       'create-pr-config.json',
@@ -61,22 +69,22 @@ function installCommands() {
     configFiles.forEach(configFile => {
       const source = path.join(sourceConfigDir, configFile);
       const dest = path.join(claudeDir, configFile);
-      
+
       if (fs.existsSync(source) && !fs.existsSync(dest)) {
         fs.copyFileSync(source, dest);
         console.log(`✅ Installed configuration: ${configFile}`);
       }
     });
-    
+
     console.log('\n🎉 Installation completed successfully!');
-    console.log('\n📋 Available commands:');
+    console.log('\n📋 Available skills:');
     console.log('\n🔥 Super Powers:');
     console.log('  /generate-tests - Automatic tests with 90%+ coverage');
     console.log('  /fix-bugs - Auto bug fixing (90% reduction)');
     console.log('  /performance-turbo - Automatic optimization (60%+ improvement)');
     console.log('  /security-fortress - Impenetrable security fortress');
     console.log('  /explain-code - Personal code teacher');
-    console.log('\n🛠️ Base Commands:');
+    console.log('\n🛠️ Base Skills:');
     console.log('  /find-bugs - Find bugs in code');
     console.log('  /find-unused-code - Find unused code');
     console.log('  /auto-commit - Automatic commits with AI');
@@ -88,12 +96,7 @@ function installCommands() {
     console.log('  /performance-turbo --target=web --budget=strict');
     console.log('  /security-fortress --compliance=gdpr,owasp --harden=paranoid');
     console.log('  /explain-code src/algorithm.js --level=beginner --diagram=flowchart');
-    console.log('\n💡 Additional commands:');
-    console.log('  /find-bugs src/ --types=react --severity=high');
-    console.log('  /auto-commit --interactive');
-    console.log('  /create-pr --type=feature --reviewers=@team');
 
-    
   } catch (error) {
     console.error('❌ Error during installation:', error.message);
     process.exit(1);
@@ -105,13 +108,12 @@ function installCommands() {
  */
 function checkClaudeAvailability() {
   try {
-    // Try to verify if we're in a Claude environment
     if (process.env.CLAUDE_ENV || process.env.CURSOR_ENV) {
       console.log('✅ Claude/Cursor environment detected');
       return true;
     }
-    
-    console.log('⚠️  Claude Code not detected, but commands will be installed anyway');
+
+    console.log('⚠️  Claude Code not detected, but skills will be installed anyway');
     return true;
   } catch (error) {
     console.log('⚠️  Could not verify Claude environment');
@@ -124,7 +126,7 @@ function checkClaudeAvailability() {
  */
 function showHelp() {
   console.log(`
-🚀 Claude Powers - Slash Commands Installer
+🚀 Claude Powers - Skills Installer
 
 USAGE:
   node scripts/install.js [options]
@@ -141,7 +143,7 @@ EXAMPLES:
   `);
 }
 
-// Procesar argumentos de línea de comandos
+// Process command line arguments
 const args = process.argv.slice(2);
 
 if (args.includes('--help') || args.includes('-h')) {
@@ -152,20 +154,20 @@ if (args.includes('--help') || args.includes('-h')) {
 if (args.includes('--dry-run')) {
   console.log('🔍 DRY RUN - Showing what would be done:');
   console.log('  - Create .claude/ directory');
-  console.log('  - Create .claude/commands/ directory');
-  console.log('  - Copy find-bugs.md command');
-  console.log('  - Copy find-unused-code.md command');
-  console.log('  - Copy auto-commit.md command');
-  console.log('  - Copy create-pr.md command');
-  console.log('  - Copy code-review.md command');
-  console.log('  - Copy find-bugs-config.json configuration');
-  console.log('  - Copy find-unused-code-config.json configuration');
-  console.log('  - Copy auto-commit-config.json configuration');
-  console.log('  - Copy create-pr-config.json configuration');
-  console.log('  - Copy code-review-config.json configuration');
+  console.log('  - Create .claude/skills/ directory');
+  console.log('  - Copy find-bugs skill');
+  console.log('  - Copy find-unused-code skill');
+  console.log('  - Copy auto-commit skill');
+  console.log('  - Copy create-pr skill');
+  console.log('  - Copy code-review skill');
+  console.log('  - Copy fix-bugs skill');
+  console.log('  - Copy generate-tests skill');
+  console.log('  - Copy performance-turbo skill');
+  console.log('  - Copy security-fortress skill');
+  console.log('  - Copy explain-code skill');
   process.exit(0);
 }
 
-// Ejecutar instalación
+// Run installation
 checkClaudeAvailability();
-installCommands(); 
+installSkills();

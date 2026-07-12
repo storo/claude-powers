@@ -1,3 +1,8 @@
+---
+name: generate-tests
+description: "Generates comprehensive automatic tests to maximize coverage"
+---
+
 # Generate Tests Command
 
 Automatically generates comprehensive tests using advanced AI to maximize coverage, quality and edge cases with minimal effort.

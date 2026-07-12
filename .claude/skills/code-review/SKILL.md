@@ -1,3 +1,8 @@
+---
+name: code-review
+description: "Automatic code review with quality, security and architecture analysis"
+---
+
 # Code Review Command
 
 Performs automatic and comprehensive code reviews using advanced AI analysis to improve quality, security, and maintainability.

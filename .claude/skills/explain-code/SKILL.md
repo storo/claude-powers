@@ -1,3 +1,8 @@
+---
+name: explain-code
+description: "Explains code step by step like a personal teacher"
+---
+
 # Explain Code Command
 
 Generates intelligent and didactic code explanations using advanced AI to accelerate understanding, onboarding, and reviews.

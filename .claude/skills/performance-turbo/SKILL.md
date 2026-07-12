@@ -1,3 +1,8 @@
+---
+name: performance-turbo
+description: "Automatic performance optimization using AI analysis"
+---
+
 # Performance Turbo Command
 
 Automatic performance optimization using advanced AI to achieve perfect performance without manual effort.

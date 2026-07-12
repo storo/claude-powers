@@ -1,3 +1,8 @@
+---
+name: find-unused-code
+description: "Detects unused code, variables, functions and imports in the project"
+---
+
 # Find Unused Code Command
 
 Detects code, variables, functions, imports, and files that are not used in the project.

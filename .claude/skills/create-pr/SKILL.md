@@ -1,3 +1,8 @@
+---
+name: create-pr
+description: "Creates intelligent pull requests with automatic descriptions and change analysis"
+---
+
 # Create PR Command
 
 Creates automatic pull requests with intelligent descriptions, templates, and change analysis.
